@@ -285,8 +285,8 @@ export default function Home() {
   return (
     <main className="grain relative min-h-screen overflow-x-clip bg-[#FAF7F2] text-[#273D2B] dark:bg-[#18231A] dark:text-[#EDF2E8]">
       {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-[#D4E0D2]/60 bg-[#FAF7F2]/90 backdrop-blur-xl dark:border-[#3A4D40]/80 dark:bg-[#18231A]/90">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <header className="sticky top-0 z-50 border-b border-[#D4E0D2]/60 bg-[#FAF7F2]/92 backdrop-blur-md dark:border-[#3A4D40]/80 dark:bg-[#18231A]/92 lg:backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8 lg:py-4">
           <a href="#" className="group flex items-center gap-3">
             <img
               src="/logo.jpg"
@@ -327,12 +327,12 @@ export default function Home() {
 
           <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
-            <details className="relative">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-[#D4E0D2] dark:border-[#4A6152] bg-white/70 dark:bg-[#1F2C22]/85 px-4 py-2.5 text-sm font-medium text-[#273D2B] dark:text-[#EDF2E8] dark:border-[#3A4D40] dark:bg-[#243329] dark:text-[#EDF2E8]">
+            <details className="mobile-nav group relative">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-[#D4E0D2] bg-white/80 px-4 py-2.5 text-sm font-medium text-[#273D2B] shadow-sm transition duration-300 active:scale-[0.98] dark:border-[#3A4D40] dark:bg-[#243329] dark:text-[#EDF2E8]">
                 <span>Menu</span>
-                <span className="text-[#A68A4E] dark:text-[#D3B06A]">☰</span>
+                <span className="text-[#A68A4E] transition-transform duration-300 group-open:rotate-90 dark:text-[#D3B06A]">☰</span>
               </summary>
-              <nav className="absolute right-0 top-14 flex w-60 flex-col gap-1 rounded-2xl border border-[#D4E0D2] dark:border-[#4A6152] bg-[#FAF7F2]/98 dark:bg-[#1F2C22]/98 p-3 text-sm shadow-2xl shadow-[#273D2B]/10 backdrop-blur dark:border-[#3A4D40] dark:bg-[#1F2C22]/98 dark:shadow-black/30">
+              <nav className="mobile-nav-panel absolute right-0 top-14 flex w-60 flex-col gap-1 rounded-2xl border border-[#D4E0D2] bg-[#FAF7F2]/98 p-3 text-sm shadow-2xl shadow-[#273D2B]/10 backdrop-blur-md dark:border-[#3A4D40] dark:bg-[#1F2C22]/98 dark:shadow-black/30">
                 {[
                   ["Beranda", "#"],
                   ["Tentang", "#tentang"],
@@ -344,7 +344,7 @@ export default function Home() {
                   <a
                     key={label}
                     href={href}
-                    className="rounded-xl px-3 py-2.5 text-[#596653] dark:text-[#C3D0C0] transition hover:bg-[#D4E0D2]/40 hover:text-[#273D2B] dark:hover:text-[#EDF2E8] dark:text-[#C3D0C0] dark:hover:bg-[#2A3A2D] dark:hover:text-[#EDF2E8]"
+                    className="rounded-xl px-3 py-2.5 text-[#596653] transition duration-200 hover:bg-[#D4E0D2]/40 hover:text-[#273D2B] active:bg-[#D4E0D2]/50 dark:text-[#C3D0C0] dark:hover:bg-[#2A3A2D] dark:hover:text-[#EDF2E8]"
                   >
                     {label}
                   </a>
@@ -353,7 +353,7 @@ export default function Home() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#273D2B] px-4 py-3 font-medium text-white dark:bg-[#D3B06A] dark:text-[#18231A]"
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#273D2B] px-4 py-3 font-medium text-white transition active:scale-[0.98] dark:bg-[#D3B06A] dark:text-[#18231A]"
                 >
                   Konsultasi Gratis <ArrowUpRight size={15} />
                 </a>
@@ -366,8 +366,8 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
-          <div className="animate-drift absolute -right-24 -top-24 h-[520px] w-[520px] rounded-full bg-[#D4E0D2]/70 blur-3xl" />
-          <div className="absolute -left-20 top-40 h-[320px] w-[320px] rounded-full bg-[#E9DFC8]/70 blur-3xl [animation:drift_16s_ease-in-out_infinite_2s]" />
+          <div className="animate-drift absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#D4E0D2]/70 blur-2xl md:-right-24 md:-top-24 md:h-[520px] md:w-[520px] md:blur-3xl" />
+          <div className="absolute -left-16 top-32 h-52 w-52 rounded-full bg-[#E9DFC8]/70 blur-2xl [animation:drift-soft_12s_ease-in-out_infinite_1s] md:-left-20 md:top-40 md:h-[320px] md:w-[320px] md:blur-3xl md:[animation:drift_16s_ease-in-out_infinite_2s]" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D4E0D2] to-transparent" />
         </div>
 
@@ -395,14 +395,14 @@ export default function Home() {
             <div className="animate-fade-up delay-300 mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#katalog"
-                className="btn-shine inline-flex items-center gap-2 rounded-full bg-[#273D2B] px-8 py-4 text-sm font-semibold text-white shadow-xl shadow-[#273D2B]/15 transition duration-300 hover:-translate-y-1 hover:bg-[#3A5640] dark:bg-[#D3B06A] dark:text-[#18231A] dark:hover:bg-[#E3C987]"
+                className="btn-shine inline-flex items-center gap-2 rounded-full bg-[#273D2B] px-8 py-4 text-sm font-semibold text-white shadow-xl shadow-[#273D2B]/15 transition duration-300 hover:-translate-y-1 hover:bg-[#3A5640] active:translate-y-0 active:scale-[0.98] dark:bg-[#D3B06A] dark:text-[#18231A] dark:hover:bg-[#E3C987]"
               >
                 Jelajahi Desain
                 <ArrowUpRight size={16} />
               </a>
               <a
                 href="#demo"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#273D2B]/25 bg-white/40 px-8 py-4 text-sm font-semibold text-[#273D2B] transition duration-300 hover:border-[#273D2B]/50 hover:bg-[#D4E0D2]/30 dark:border-[#8FA77F]/45 dark:bg-[#243329]/50 dark:text-[#EDF2E8] dark:hover:border-[#D3B06A]/60 dark:hover:bg-[#2E4135]"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#273D2B]/25 bg-white/40 px-8 py-4 text-sm font-semibold text-[#273D2B] transition duration-300 hover:border-[#273D2B]/50 hover:bg-[#D4E0D2]/30 active:scale-[0.98] dark:border-[#8FA77F]/45 dark:bg-[#243329]/50 dark:text-[#EDF2E8] dark:hover:border-[#D3B06A]/60 dark:hover:bg-[#2E4135]"
               >
                 Lihat Demo
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -418,6 +418,8 @@ export default function Home() {
                       src={item.image}
                       alt={item.name}
                       className="h-11 w-11 rounded-full border-2 border-[#FAF7F2] object-cover shadow-sm"
+                      loading="lazy"
+                      decoding="async"
                     />
                   ))}
                 </div>
@@ -455,6 +457,7 @@ export default function Home() {
                   alt="Momen pernikahan yang hangat dan elegan"
                   className="h-[460px] w-full object-cover md:h-[580px]"
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#273D2B]/35 via-transparent to-[#273D2B]/5" />
 
@@ -732,7 +735,7 @@ export default function Home() {
             {templates.map((template) => (
               <article
                 key={template.name}
-                className="reveal group overflow-hidden rounded-3xl border border-[#DCE6D8] dark:border-[#4A6152] bg-white/70 dark:bg-[#223128] shadow-[0_10px_40px_-30px_rgba(39,61,43,0.35)] dark:shadow-[0_16px_45px_-28px_rgba(0,0,0,0.5)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(39,61,43,0.4)]"
+                className="reveal template-card group overflow-hidden rounded-3xl border border-[#DCE6D8] bg-white/70 shadow-[0_10px_40px_-30px_rgba(39,61,43,0.35)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(39,61,43,0.4)] active:scale-[0.99] dark:border-[#4A6152] dark:bg-[#223128] dark:shadow-[0_16px_45px_-28px_rgba(0,0,0,0.5)]"
               >
                 <div className="relative h-[420px] overflow-hidden">
                   <img
@@ -740,16 +743,17 @@ export default function Home() {
                     alt={template.name}
                     className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#273D2B]/45 via-transparent to-transparent opacity-70" />
-                  <span className="absolute left-5 top-5 rounded-full bg-[#FAF7F2]/95 dark:bg-[#1F2C22]/95 px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#273D2B] dark:text-[#EDF2E8] shadow-sm backdrop-blur">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#273D2B]/55 via-[#273D2B]/10 to-transparent opacity-80" />
+                  <span className="absolute left-5 top-5 rounded-full bg-[#FAF7F2]/95 px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#273D2B] shadow-sm backdrop-blur dark:bg-[#1F2C22]/95 dark:text-[#EDF2E8]">
                     {template.category}
                   </span>
-                  <div className="absolute bottom-5 left-5 right-5 flex translate-y-3 items-end justify-between gap-4 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="template-overlay absolute bottom-5 left-5 right-5 flex translate-y-3 items-end justify-between gap-4 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     <p className="max-w-[220px] text-sm leading-6 text-[#F6F3EC]">
                       Sentuhan desain {template.category.toLowerCase()} yang hangat dan timeless.
                     </p>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] dark:bg-[#18231A] text-[#273D2B] dark:text-[#EDF2E8]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#273D2B] shadow-sm dark:bg-[#18231A] dark:text-[#EDF2E8]">
                       <ArrowUpRight size={18} />
                     </span>
                   </div>
@@ -765,7 +769,7 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Tanya desain ${template.name}`}
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4E0D2] dark:border-[#4A6152] text-[#273D2B] dark:text-[#EDF2E8] transition duration-300 hover:border-[#273D2B] hover:bg-[#273D2B] hover:text-white"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4E0D2] text-[#273D2B] transition duration-300 hover:border-[#273D2B] hover:bg-[#273D2B] hover:text-white active:scale-95 dark:border-[#4A6152] dark:text-[#EDF2E8]"
                   >
                     <ArrowUpRight size={18} />
                   </a>
@@ -851,14 +855,14 @@ export default function Home() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-shine inline-flex items-center gap-2 rounded-full bg-[#FAF7F2] px-9 py-4 text-sm font-semibold text-[#273D2B] transition duration-300 hover:-translate-y-1 hover:bg-white"
+                className="btn-shine inline-flex items-center gap-2 rounded-full bg-[#FAF7F2] px-9 py-4 text-sm font-semibold text-[#273D2B] transition duration-300 hover:-translate-y-1 hover:bg-white active:scale-[0.98]"
               >
                 Mulai Konsultasi
                 <ArrowUpRight size={16} />
               </a>
               <a
                 href="#katalog"
-                className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/30 px-9 py-4 text-sm font-semibold text-[#FAF7F2] transition duration-300 hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/30 px-9 py-4 text-sm font-semibold text-[#FAF7F2] transition duration-300 hover:bg-white/10 active:scale-[0.98]"
               >
                 Lihat Koleksi
               </a>
@@ -990,6 +994,58 @@ export default function Home() {
           <span className="hidden sm:inline">Hubungi Kami</span>
         </a>
       </div>
+
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+(() => {
+  try {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = Array.from(document.querySelectorAll('.reveal'));
+    if (reduce) {
+      items.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const groups = new Map();
+      for (const el of items) {
+        const p = el.parentElement; if (!p) continue;
+        const arr = groups.get(p) || []; arr.push(el); groups.set(p, arr);
+      }
+      for (const arr of groups.values()) {
+        if (arr.length < 2) continue;
+        arr.forEach((el, i) => { if (!el.style.getPropertyValue('--reveal-delay')) el.style.setProperty('--reveal-delay', Math.min(i, 6) * 70 + 'ms'); });
+      }
+      const vh = window.innerHeight || 800;
+      for (const el of items) {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.96 && r.bottom > 0) el.classList.add('is-visible');
+      }
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        items.forEach(el => { if (!el.classList.contains('is-visible')) io.observe(el); });
+      }
+    }
+
+    const nav = document.querySelector('.mobile-nav');
+    if (nav) {
+      nav.querySelectorAll('a[href]').forEach(a => {
+        a.addEventListener('click', () => nav.removeAttribute('open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (nav.hasAttribute('open') && !nav.contains(e.target)) nav.removeAttribute('open');
+      });
+    }
+  } catch (e) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
+})();`,
+        }}
+      />
     </main>
   );
 }

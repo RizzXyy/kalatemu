@@ -48,6 +48,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: rgba(197, 160, 89, 0.18);
 }
 
 .font-serif {
@@ -62,6 +63,12 @@ body {
 .dark ::selection {
   background: #3A5640;
   color: #F3F7F1;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 a {
@@ -87,11 +94,11 @@ img {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translate3d(0, 24px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -101,40 +108,49 @@ img {
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
 }
 
 @keyframes drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(18px, -14px) scale(1.02); }
-  66% { transform: translate(-10px, 10px) scale(0.98); }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(14px, -10px, 0) scale(1.015); }
+  66% { transform: translate3d(-8px, 8px, 0) scale(0.985); }
 }
 
-@keyframes shimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+@keyframes drift-soft {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8px, -6px, 0) scale(1.01); }
 }
 
-@keyframes gentle-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes soft-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 .animate-fade-in {
-  animation: fade-in 1s ease both;
+  animation: fade-in 0.9s ease both;
 }
 
 .animate-float-slow {
   animation: float-slow 6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-drift {
   animation: drift 14s ease-in-out infinite;
+  will-change: transform;
 }
 
 .delay-100 { animation-delay: 0.1s; }
@@ -145,18 +161,25 @@ img {
 .delay-600 { animation-delay: 0.6s; }
 .delay-700 { animation-delay: 0.7s; }
 
-/* Scroll reveal (progressive enhancement) */
+/* Scroll reveal: visible by default, animated when JS enables it */
 .reveal {
   opacity: 1;
   transform: none;
 }
 
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 10% entry 35%;
-  }
+html.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Decorative line */
@@ -169,9 +192,14 @@ img {
 .card-lift {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-.card-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 50px -20px rgba(39, 61, 43, 0.25);
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px -20px rgba(39, 61, 43, 0.25);
+  }
+}
+.card-lift:active {
+  transform: translateY(-2px);
 }
 
 /* Button shine */
@@ -190,7 +218,12 @@ img {
   transform: skewX(-20deg);
   transition: left 0.6s ease;
 }
-.btn-shine:hover::after {
+@media (hover: hover) and (pointer: fine) {
+  .btn-shine:hover::after {
+    left: 140%;
+  }
+}
+.btn-shine:active::after {
   left: 140%;
 }
 
@@ -205,6 +238,20 @@ details.faq-item[open] .faq-answer {
 }
 details.faq-item .faq-answer > div {
   overflow: hidden;
+}
+details.faq-item .faq-answer p {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+details.faq-item[open] .faq-answer p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile nav details animation */
+.mobile-nav[open] .mobile-nav-panel {
+  animation: soft-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Focus visible */
@@ -240,19 +287,57 @@ details.faq-item .faq-answer > div {
   background: #C5A059;
 }
 
+/* Mobile performance & feel */
+@media (max-width: 768px) {
+  .animate-fade-up {
+    animation-duration: 0.7s;
+  }
+  .animate-drift {
+    animation: drift-soft 10s ease-in-out infinite;
+  }
+  .grain::before {
+    opacity: 0.02;
+  }
+  html.js .reveal {
+    transform: translate3d(0, 14px, 0);
+    transition-duration: 0.55s;
+  }
+}
+
+/* Touch devices: make hover-revealed content visible */
+@media (hover: none), (pointer: coarse) {
+  .template-overlay {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  .template-card img {
+    transform: scale(1);
+  }
+  .template-card:active img {
+    transform: scale(1.03);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-fade-up,
   .animate-fade-in,
   .animate-float-slow,
   .animate-drift,
-  .reveal {
+  .mobile-nav[open] .mobile-nav-panel {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+  html.js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .card-lift,
-  .btn-shine::after {
+  .btn-shine::after,
+  details.faq-item .faq-answer,
+  details.faq-item .faq-answer p {
     transition: none !important;
   }
 }

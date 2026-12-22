@@ -33,12 +33,16 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (() => {
   try {
+    const root = document.documentElement;
+    root.classList.add('js');
     const stored = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const dark = stored ? stored === 'dark' : prefersDark;
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  } catch {}
+    root.classList.toggle('dark', dark);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+  } catch {
+    document.documentElement.classList.add('js');
+  }
 })();
 `;
 
