@@ -21,84 +21,13 @@ import {
   ShieldCheck,
   MessageCircle,
 } from "lucide-react";
-import ThemeToggle from "./theme-toggle";
+import Link from "next/link";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import { WHATSAPP_LINK, catalogCategories, templates } from "@/data/catalog";
+import { packages } from "@/data/packages";
 
-const whatsapp = "6282-1111-2222"; // Replace with your WhatsApp number
-const whatsappLink = `https://wa.me/${whatsapp}`;
-
-const packages = [
-  {
-    name: "Reguler",
-    subtitle: "Simple, Elegant & Functional",
-    price: "79.000",
-    description:
-      "Pilihan tepat untuk kamu yang menginginkan undangan digital sederhana, rapi, dan tetap berkesan.",
-    features: [
-      "Pilihan template undangan",
-      "Informasi acara lengkap",
-      "Google Maps & countdown",
-      "Musik latar",
-      "Galeri foto",
-      "1x revisi minor",
-    ],
-    popular: false,
-  },
-  {
-    name: "Premium",
-    subtitle: "Beautiful & Memorable",
-    price: "149.000",
-    description:
-      "Tampilan lebih istimewa dengan sentuhan desain premium untuk momen yang ingin terasa lebih personal.",
-    features: [
-      "Semua fitur Reguler",
-      "Desain premium pilihan",
-      "Animasi lebih interaktif",
-      "Love story",
-      "RSVP & ucapan tamu",
-      "Amplop digital",
-      "2x revisi",
-    ],
-    popular: true,
-  },
-  {
-    name: "Exclusive",
-    subtitle: "Personal & Extraordinary",
-    price: "299.000",
-    description:
-      "Undangan yang dirancang khusus dari awal, menghadirkan pengalaman paling personal untuk ceritamu.",
-    features: [
-      "Semua fitur Premium",
-      "Custom desain eksklusif",
-      "Animasi cinematic",
-      "Ilustrasi custom",
-      "Personalisasi nama tamu",
-      "Prioritas pengerjaan",
-      "3x revisi",
-    ],
-    popular: false,
-  },
-];
-
-const templates = [
-  {
-    name: "The Garden Romance",
-    category: "Floral",
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80&auto=format&fit=crop",
-  },
-  {
-    name: "Eternal Love",
-    category: "Classic",
-    image:
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&q=80&auto=format&fit=crop",
-  },
-  {
-    name: "Modern Elegance",
-    category: "Modern",
-    image:
-      "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80&auto=format&fit=crop",
-  },
-];
+const whatsappLink = WHATSAPP_LINK;
 
 const highlights = [
   {
@@ -220,22 +149,14 @@ const faqs = [
   },
   {
     q: "Berapa lama proses pengerjaan undangan?",
-    a: "Waktu pengerjaan menyesuaikan paket dan tingkat kustomisasi. Umumnya 1–3 hari kerja, dan paket Exclusive mendapat prioritas pengerjaan.",
+    a: "Waktu pengerjaan menyesuaikan paket dan tingkat kustomisasi. Umumnya 1–3 hari kerja, dan paket Eksklusif mendapat prioritas pengerjaan serta fleksibilitas revisi minor sampai hari-H.",
   },
   {
     q: "Apakah bisa request desain sesuai keinginan?",
-    a: "Tentu. Kamu bisa berkonsultasi dengan kami untuk kebutuhan desain custom, terutama melalui paket Exclusive.",
+    a: "Tentu. Kamu bisa berkonsultasi dengan kami untuk kebutuhan desain custom, terutama melalui paket Eksklusif yang mendukung kustomisasi desain/palet.",
   },
 ];
 
-const categories = [
-  "TEMA FOTO",
-  "TEMA PREMIUM",
-  "TANPA FOTO",
-  "NON WEDDING",
-  "WED HASHTAG",
-  "UNDANGAN JPEG",
-];
 
 function SectionHeading({
   eyebrow,
@@ -254,16 +175,16 @@ function SectionHeading({
     <div className={align === "center" ? "text-center" : "text-left"}>
       <p
         className={`inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.32em] ${
-          light ? "text-[#D9C48A]" : "text-[#A68A4E] dark:text-[#D3B06A]"
+          light ? "text-[#D9C48A]" : "text-[#A68A4E] dark:text-[#D4B68F]"
         }`}
       >
-        <span className={`hidden h-px w-8 sm:inline-block ${light ? "bg-[#D9C48A]/60" : "bg-[#C5A059]/60"}`} />
+        <span className={`hidden h-px w-8 sm:inline-block ${light ? "bg-[#D9C48A]/60" : "bg-[#C5A059]/60 dark:bg-[#D4B68F]/60"}`} />
         {eyebrow}
-        <span className={`hidden h-px w-8 sm:inline-block ${light ? "bg-[#D9C48A]/60" : "bg-[#C5A059]/60"}`} />
+        <span className={`hidden h-px w-8 sm:inline-block ${light ? "bg-[#D9C48A]/60" : "bg-[#C5A059]/60 dark:bg-[#D4B68F]/60"}`} />
       </p>
       <h2
         className={`mt-4 font-serif text-4xl leading-tight tracking-tight md:text-5xl ${
-          light ? "text-[#FAF7F2]" : "text-[#273D2B] dark:text-[#EDF2E8]"
+          light ? "text-[#FAF7F2]" : "text-[#273D2B] dark:text-[#F4F1EA]"
         }`}
       >
         {title}
@@ -272,7 +193,7 @@ function SectionHeading({
         <p
           className={`mt-5 max-w-2xl text-[15px] leading-8 ${
             align === "center" ? "mx-auto" : ""
-          } ${light ? "text-[#D4E0D2]/90" : "text-[#687363] dark:text-[#B7C4B4]"}`}
+          } ${light ? "text-[#D4E0D2]/90" : "text-[#687363] dark:text-[#CBD2CC]"}`}
         >
           {description}
         </p>
@@ -284,84 +205,7 @@ function SectionHeading({
 export default function Home() {
   return (
     <main className="grain relative min-h-screen overflow-x-clip bg-[#FAF7F2] text-[#273D2B] dark:bg-[#18231A] dark:text-[#EDF2E8]">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-[#D4E0D2]/60 bg-[#FAF7F2]/92 backdrop-blur-md dark:border-[#3A4D40]/80 dark:bg-[#18231A]/92 lg:backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8 lg:py-4">
-          <a href="#" className="group flex items-center gap-3">
-            <img
-              src="/logo.jpg"
-              alt="Logo Kala Temu"
-              className="h-11 w-11 rounded-full object-contain"
-            />
-            <div>
-              <p className="font-serif text-2xl font-bold leading-none tracking-tight text-[#273D2B] dark:text-[#EDF2E8]">
-                Kala Temu
-              </p>
-              <p className="mt-1 text-[9px] tracking-[0.28em] text-[#8B8A7E] dark:text-[#9AAB98]">
-                DIGITAL INVITATION STUDIO
-              </p>
-            </div>
-          </a>
-
-          <nav className="hidden items-center gap-8 text-[13px] font-medium text-[#596653] dark:text-[#C3D0C0] lg:flex">
-            <a href="#" className="text-[#273D2B] dark:text-[#EDF2E8] transition hover:text-[#C5A059]">Beranda</a>
-            <a href="#tentang" className="transition hover:text-[#C5A059]">Tentang</a>
-            <a href="#katalog" className="transition hover:text-[#C5A059]">Katalog</a>
-            <a href="#harga" className="transition hover:text-[#C5A059]">Paket</a>
-            <a href="#fitur" className="transition hover:text-[#C5A059]">Fitur</a>
-            <a href="#faq" className="transition hover:text-[#C5A059]">FAQ</a>
-          </nav>
-
-          <div className="hidden items-center gap-3 sm:flex">
-            <ThemeToggle />
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-shine hidden items-center gap-2 rounded-full bg-[#273D2B] px-6 py-3 text-sm font-medium text-white shadow-lg shadow-[#273D2B]/10 transition duration-300 hover:-translate-y-0.5 hover:bg-[#3A5640] dark:bg-[#D3B06A] dark:text-[#18231A] dark:hover:bg-[#E3C987] lg:inline-flex"
-            >
-              Konsultasi Gratis
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-
-          <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle />
-            <details className="mobile-nav group relative">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-[#D4E0D2] bg-white/80 px-4 py-2.5 text-sm font-medium text-[#273D2B] shadow-sm transition duration-300 active:scale-[0.98] dark:border-[#3A4D40] dark:bg-[#243329] dark:text-[#EDF2E8]">
-                <span>Menu</span>
-                <span className="text-[#A68A4E] transition-transform duration-300 group-open:rotate-90 dark:text-[#D3B06A]">☰</span>
-              </summary>
-              <nav className="mobile-nav-panel absolute right-0 top-14 flex w-60 flex-col gap-1 rounded-2xl border border-[#D4E0D2] bg-[#FAF7F2]/98 p-3 text-sm shadow-2xl shadow-[#273D2B]/10 backdrop-blur-md dark:border-[#3A4D40] dark:bg-[#1F2C22]/98 dark:shadow-black/30">
-                {[
-                  ["Beranda", "#"],
-                  ["Tentang", "#tentang"],
-                  ["Katalog", "#katalog"],
-                  ["Paket", "#harga"],
-                  ["Fitur", "#fitur"],
-                  ["FAQ", "#faq"],
-                ].map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    className="rounded-xl px-3 py-2.5 text-[#596653] transition duration-200 hover:bg-[#D4E0D2]/40 hover:text-[#273D2B] active:bg-[#D4E0D2]/50 dark:text-[#C3D0C0] dark:hover:bg-[#2A3A2D] dark:hover:text-[#EDF2E8]"
-                  >
-                    {label}
-                  </a>
-                ))}
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#273D2B] px-4 py-3 font-medium text-white transition active:scale-[0.98] dark:bg-[#D3B06A] dark:text-[#18231A]"
-                >
-                  Konsultasi Gratis <ArrowUpRight size={15} />
-                </a>
-              </nav>
-            </details>
-          </div>
-        </div>
-      </header>
+      <SiteHeader active="home" />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -386,7 +230,7 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="animate-fade-up delay-200 mt-8 max-w-xl text-base leading-8 text-[#687363] dark:text-[#B7C4B4] md:text-[17px]">
+            <p className="animate-fade-up delay-200 mt-8 max-w-xl text-base leading-8 text-[#687363] dark:text-[#CBD2CC] md:text-[17px]">
               Hadirkan kisah istimewamu melalui undangan digital yang elegan,
               personal, dan penuh makna. Kala Temu merangkai setiap detail agar
               momen berharga terasa lebih dekat.
@@ -414,8 +258,8 @@ export default function Home() {
                 <div className="flex -space-x-3">
                   {templates.map((item) => (
                     <img
-                      key={item.name}
-                      src={item.image}
+                      key={item.slug}
+                      src={item.thumbnail}
                       alt={item.name}
                       className="h-11 w-11 rounded-full border-2 border-[#FAF7F2] object-cover shadow-sm"
                       loading="lazy"
@@ -433,7 +277,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="hidden h-10 w-px bg-[#D4E0D2] sm:block" />
-              <div className="flex items-center gap-2 text-sm text-[#687363] dark:text-[#B7C4B4]">
+              <div className="flex items-center gap-2 text-sm text-[#687363] dark:text-[#CBD2CC]">
                 <div className="flex text-[#C5A059]">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
@@ -478,7 +322,7 @@ export default function Home() {
                     <span className="text-[#C5A059]">✦</span>
                     <span className="h-px w-10 bg-[#C5A059]/60" />
                   </div>
-                  <p className="text-xs tracking-[0.28em] text-[#687363] dark:text-[#B7C4B4]">
+                  <p className="text-xs tracking-[0.28em] text-[#687363] dark:text-[#CBD2CC]">
                     12 . 01 . 2027
                   </p>
                   <a
@@ -495,7 +339,7 @@ export default function Home() {
 
               <div className="animate-float-slow absolute -right-2 top-16 hidden w-52 rounded-2xl border border-[#E7E1D6] dark:border-[#3A4D40] bg-[#FAF7F2]/95 dark:bg-[#1F2C22]/95 p-5 shadow-xl shadow-[#273D2B]/10 backdrop-blur md:block lg:-right-10">
                 <p className="font-serif text-xl text-[#273D2B] dark:text-[#EDF2E8]">The Details</p>
-                <ul className="mt-4 space-y-3 text-[12px] leading-5 text-[#687363] dark:text-[#B7C4B4]">
+                <ul className="mt-4 space-y-3 text-[12px] leading-5 text-[#687363] dark:text-[#CBD2CC]">
                   <li className="flex items-start gap-2">
                     <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[#C5A059]" />
                     Desain elegan &amp; berkarakter
@@ -527,7 +371,7 @@ export default function Home() {
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-[#273D2B] dark:text-[#EDF2E8]">{item.title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-6 text-[#7A8576] dark:text-[#AAB7A7]">
+                  <p className="mt-1.5 text-[13px] leading-6 text-[#7A8576] dark:text-[#CBD2CC]">
                     {item.description}
                   </p>
                 </div>
@@ -564,7 +408,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-[#273D2B] dark:text-[#EDF2E8]">{feature.title}</h3>
-                    <p className="mt-2 text-[13px] leading-6 text-[#7A8576] dark:text-[#AAB7A7]">
+                    <p className="mt-2 text-[13px] leading-6 text-[#7A8576] dark:text-[#CBD2CC]">
                       {feature.description}
                     </p>
                   </div>
@@ -585,7 +429,7 @@ export default function Home() {
             </div>
             <div>
               <p className="font-medium text-[#273D2B] dark:text-[#EDF2E8]">Semua fitur dirancang untuk kemudahanmu</p>
-              <p className="text-sm text-[#7A8576] dark:text-[#AAB7A7]">Tampilan cantik, pengalaman tamu yang nyaman.</p>
+              <p className="text-sm text-[#7A8576] dark:text-[#CBD2CC]">Tampilan cantik, pengalaman tamu yang nyaman.</p>
             </div>
           </div>
           <a
@@ -601,30 +445,40 @@ export default function Home() {
       </section>
 
       {/* PRICING */}
-      <section id="harga" className="relative border-y border-[#DCE6D8] dark:border-[#4A6152]/70 bg-[#F4F7F2] dark:bg-[#1B2820] py-24">
+      <section id="harga" className="relative border-y border-[#DCE6D8] bg-[#F4F7F2] py-24 dark:border-[#4A6152]/70 dark:bg-[#1B2820]">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="reveal">
+          <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="OUR PACKAGES"
               title="Pilihan Paket yang Fleksibel"
               description="Setiap cerita punya kebutuhan yang berbeda. Pilih paket yang paling pas untuk mewujudkan undangan impianmu."
+              align="left"
             />
+            <Link
+              href="/paket"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-[#D4E0D2] bg-white/70 px-5 py-3 text-sm font-semibold text-[#273D2B] transition hover:border-[#C5A059]/50 hover:bg-white dark:border-[#4A6152] dark:bg-[#1F2C22]/85 dark:text-[#EDF2E8] dark:hover:bg-[#2A3A2D] md:self-auto"
+            >
+              Lihat perbandingan lengkap
+              <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
           <div className="mt-14 grid gap-7 lg:grid-cols-3">
-            {packages.map((pkg) => (
+            {packages.map((pkg) => {
+              const featured = pkg.slug === "premium";
+              return (
               <div
-                key={pkg.name}
+                key={pkg.id}
                 className={`reveal card-lift relative flex h-full flex-col rounded-3xl border p-8 ${
-                  pkg.popular
+                  featured
                     ? "border-[#C5A059]/70 bg-white shadow-[0_25px_70px_-30px_rgba(39,61,43,0.35)] dark:border-[#D3B06A]/60 dark:bg-[#24362A] dark:shadow-[0_25px_70px_-30px_rgba(0,0,0,0.45)]"
                     : "border-[#D7E2D2] bg-[#FBFCFA] shadow-[0_10px_35px_-25px_rgba(39,61,43,0.2)] dark:border-[#4A6152] dark:bg-[#223128] dark:shadow-[0_16px_45px_-28px_rgba(0,0,0,0.55)]"
                 }`}
               >
-                {pkg.popular && (
+                {pkg.badge && (
                   <div className="absolute -top-4 left-8 inline-flex items-center gap-2 rounded-full bg-[#273D2B] px-5 py-2 text-[10px] font-semibold tracking-[0.2em] text-white shadow-lg dark:bg-[#D3B06A] dark:text-[#18231A]">
                     <Star size={12} className="text-[#EADCA8] dark:text-[#18231A]" fill="currentColor" />
-                    PALING DIMINATI
+                    {pkg.badge.toUpperCase()}
                   </div>
                 )}
 
@@ -632,25 +486,25 @@ export default function Home() {
                   KALA TEMU COLLECTION
                 </p>
                 <h3 className="mt-5 font-serif text-3xl text-[#273D2B] dark:text-[#EDF2E8]">{pkg.name}</h3>
-                <p className="mt-2 text-sm text-[#8B8A7E] dark:text-[#9AAB98]">{pkg.subtitle}</p>
+                <p className="mt-2 text-sm text-[#8B8A7E] dark:text-[#A8B8A5]">{pkg.bestFor}</p>
 
                 <div className="mt-8 flex items-end gap-2">
                   <p className="font-serif text-4xl font-medium text-[#273D2B] dark:text-[#EDF2E8]">
-                    <span className="mr-1 font-sans text-lg font-medium text-[#7A8576] dark:text-[#AAB7A7]">Rp</span>
-                    {pkg.price}
+                    <span className="mr-1 font-sans text-lg font-medium text-[#7A8576] dark:text-[#CBD2CC]">Rp</span>
+                    {pkg.priceLabel}
                   </p>
-                  <span className="mb-1.5 text-sm text-[#8B8A7E] dark:text-[#9AAB98]">/ undangan</span>
+                  <span className="mb-1.5 text-sm text-[#8B8A7E] dark:text-[#A8B8A5]">/ undangan</span>
                 </div>
 
-                <p className="mt-5 min-h-[72px] text-sm leading-7 text-[#687363] dark:text-[#B7C4B4]">
-                  {pkg.description}
+                <p className="mt-5 min-h-[72px] text-sm leading-7 text-[#687363] dark:text-[#CBD2CC]">
+                  {pkg.shortDesc}
                 </p>
 
                 <div className="my-7 h-px bg-gradient-to-r from-[#C5A059]/50 via-[#D4E0D2] to-transparent dark:via-[#5A6D5E]" />
 
                 <p className="mb-5 text-sm font-semibold text-[#273D2B] dark:text-[#EDF2E8]">Yang kamu dapatkan</p>
                 <ul className="flex-1 space-y-4">
-                  {pkg.features.map((feature) => (
+                  {pkg.highlights.map((feature) => (
                     <li key={feature} className="flex items-start gap-3 text-sm text-[#596653] dark:text-[#D3DDD0]">
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EDF3EA] text-[#6F8A62] ring-1 ring-[#D4E0D2] dark:bg-[#314437] dark:text-[#CFE0A8] dark:ring-[#5E7A63]">
                         <svg viewBox="0 0 20 20" fill="currentColor" className="h-3 w-3">
@@ -663,11 +517,11 @@ export default function Home() {
                 </ul>
 
                 <a
-                  href={`${whatsappLink}?text=${encodeURIComponent(`Halo Kala Temu, saya tertarik dengan paket ${pkg.name}. Boleh minta informasi lebih lanjut?`)}`}
+                  href={`${whatsappLink}?text=${encodeURIComponent(pkg.whatsappMessage.replace('Halo Kala Temu, ', 'Halo Kala Temu, '))}`}
                   target="_blank"
                   rel="noreferrer"
                   className={`mt-9 inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-semibold transition duration-300 ${
-                    pkg.popular
+                    featured
                       ? "btn-shine bg-[#273D2B] text-white shadow-lg shadow-[#273D2B]/15 hover:-translate-y-0.5 hover:bg-[#3A5640] dark:bg-[#D3B06A] dark:text-[#18231A] dark:hover:bg-[#E3C987]"
                       : "border border-[#273D2B]/25 text-[#273D2B] hover:bg-[#273D2B] hover:text-white dark:border-[#8FA77F]/55 dark:text-[#EDF2E8] dark:hover:bg-[#D3B06A] dark:hover:text-[#18231A] dark:hover:border-[#D3B06A]"
                   }`}
@@ -676,11 +530,13 @@ export default function Home() {
                   <ArrowUpRight size={16} />
                 </a>
               </div>
-            ))}
+            );
+            })}
           </div>
 
-          <p className="reveal mt-10 text-center text-sm text-[#7A8576] dark:text-[#AAB7A7]">
-            Butuh paket custom? <a href={whatsappLink} target="_blank" rel="noreferrer" className="font-medium text-[#273D2B] dark:text-[#EDF2E8] underline decoration-[#C5A059] underline-offset-4">Konsultasikan dengan kami</a>.
+          <p className="reveal mt-10 text-center text-sm text-[#7A8576] dark:text-[#CBD2CC]">
+            Butuh paket custom? <a href={whatsappLink} target="_blank" rel="noreferrer" className="font-medium text-[#273D2B] underline decoration-[#C5A059] underline-offset-4 dark:text-[#EDF2E8]">Konsultasikan dengan kami</a>.{' '}
+            <Link href="/paket" className="font-medium text-[#273D2B] underline decoration-[#C5A059] underline-offset-4 dark:text-[#EDF2E8]">Lihat detail fitur per paket</Link>.
           </p>
         </div>
       </section>
@@ -695,93 +551,61 @@ export default function Home() {
               description="Pilih gaya yang paling mewakili ceritamu. Setiap template dirancang dengan nuansa yang hangat dan berkesan."
               align="left"
             />
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 self-start rounded-full border border-[#D4E0D2] dark:border-[#4A6152] bg-white/70 dark:bg-[#1F2C22]/85 px-5 py-3 text-sm font-semibold text-[#273D2B] dark:text-[#EDF2E8] transition hover:border-[#C5A059]/50 hover:bg-white dark:hover:bg-[#2A3A2D] md:self-auto"
+            <Link
+              href="/katalog"
+              className="group inline-flex items-center gap-2 self-start rounded-full border border-[#D4E0D2] bg-white/70 px-5 py-3 text-sm font-semibold text-[#273D2B] transition hover:border-[#C5A059]/50 hover:bg-white dark:border-[#4A6152] dark:bg-[#1F2C22]/85 dark:text-[#EDF2E8] dark:hover:bg-[#2A3A2D] md:self-auto"
             >
               Lihat semua desain
               <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            </Link>
           </div>
+        </div>
 
-          <div className="reveal mt-12">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <p className="font-serif text-2xl text-[#273D2B] dark:text-[#EDF2E8]">Jelajahi Berdasarkan Gaya</p>
-              <span className="hidden h-px flex-1 bg-gradient-to-r from-[#D4E0D2] to-transparent sm:block" />
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {categories.map((category, index) => (
-                <button
-                  key={category}
-                  type="button"
-                  className={`group relative overflow-hidden rounded-xl px-4 py-4 text-center text-[11px] font-bold tracking-[0.14em] transition duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                    index === 1
-                      ? "bg-[#273D2B] text-[#F3EBDD] shadow-md shadow-[#273D2B]/10 dark:bg-[#D3B06A] dark:text-[#18231A]"
-                      : "border border-[#DCE6D8] dark:border-[#4A6152] bg-white/80 dark:bg-[#1F2C22]/90 text-[#596653] dark:text-[#C3D0C0] hover:border-[#C5A059]/40 hover:text-[#273D2B] dark:hover:text-[#EDF2E8]"
-                  }`}
-                >
-                  <span className="relative z-10">{category}</span>
-                  {index !== 1 && (
-                    <span className="absolute inset-0 bg-gradient-to-br from-[#F6F8F4] to-[#EDF3EA] opacity-0 transition duration-300 group-hover:opacity-100 dark:from-[#243329] dark:to-[#2A3A2D]" />
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div id="katalog-list" className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {templates.map((template) => (
-              <article
-                key={template.name}
-                className="reveal template-card group overflow-hidden rounded-3xl border border-[#DCE6D8] bg-white/70 shadow-[0_10px_40px_-30px_rgba(39,61,43,0.35)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(39,61,43,0.4)] active:scale-[0.99] dark:border-[#4A6152] dark:bg-[#223128] dark:shadow-[0_16px_45px_-28px_rgba(0,0,0,0.5)]"
+        <div className="reveal marquee-fade mt-14 overflow-hidden px-5 lg:px-8">
+          <div className="marquee-track">
+            {[...templates, ...templates, ...templates, ...templates].map((template, idx) => (
+              <Link
+                key={`${template.slug}-${idx}`}
+                href={`/katalog/${template.slug}`}
+                className="template-card group relative block w-[280px] shrink-0 overflow-hidden rounded-3xl border border-[#DCE6D8] bg-white/70 shadow-[0_10px_40px_-30px_rgba(39,61,43,0.35)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_30px_70px_-35px_rgba(39,61,43,0.4)] dark:border-[#4A6152] dark:bg-[#223128] dark:shadow-[0_16px_45px_-28px_rgba(0,0,0,0.5)] sm:w-[320px] lg:w-[360px]"
+                aria-label={`Lihat desain ${template.name}`}
               >
-                <div className="relative h-[420px] overflow-hidden">
+                <div className="relative h-[400px] overflow-hidden sm:h-[440px]">
                   <img
-                    src={template.image}
+                    src={template.thumbnail}
                     alt={template.name}
                     className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#273D2B]/55 via-[#273D2B]/10 to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#273D2B]/70 via-[#273D2B]/10 to-transparent" />
                   <span className="absolute left-5 top-5 rounded-full bg-[#FAF7F2]/95 px-4 py-2 text-[11px] font-medium tracking-[0.16em] text-[#273D2B] shadow-sm backdrop-blur dark:bg-[#1F2C22]/95 dark:text-[#EDF2E8]">
-                    {template.category}
+                    {template.styleTag}
                   </span>
-                  <div className="template-overlay absolute bottom-5 left-5 right-5 flex translate-y-3 items-end justify-between gap-4 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                    <p className="max-w-[220px] text-sm leading-6 text-[#F6F3EC]">
-                      Sentuhan desain {template.category.toLowerCase()} yang hangat dan timeless.
-                    </p>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#273D2B] shadow-sm dark:bg-[#18231A] dark:text-[#EDF2E8]">
-                      <ArrowUpRight size={18} />
-                    </span>
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <p className="text-[11px] tracking-[0.2em] text-[#E7D7A8]">{template.typeLabel}</p>
+                    <div className="mt-2 flex items-end justify-between gap-4">
+                      <h3 className="font-serif text-2xl leading-tight text-[#FAF7F2]">{template.name}</h3>
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2] text-[#273D2B] shadow-sm transition duration-300 group-hover:bg-[#D3B06A] group-hover:text-[#18231A]">
+                        <ArrowUpRight size={18} />
+                      </span>
+                    </div>
                   </div>
                 </div>
-
-                <div className="flex items-center justify-between gap-4 p-6">
-                  <div>
-                    <p className="text-[11px] tracking-[0.2em] text-[#A68A4E] dark:text-[#D3B06A]">WEDDING INVITATION</p>
-                    <h3 className="mt-2 font-serif text-2xl text-[#273D2B] dark:text-[#EDF2E8]">{template.name}</h3>
-                  </div>
-                  <a
-                    href={`${whatsappLink}?text=${encodeURIComponent(`Halo Kala Temu, saya tertarik dengan desain ${template.name}.`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Tanya desain ${template.name}`}
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4E0D2] text-[#273D2B] transition duration-300 hover:border-[#273D2B] hover:bg-[#273D2B] hover:text-white active:scale-95 dark:border-[#4A6152] dark:text-[#EDF2E8]"
-                  >
-                    <ArrowUpRight size={18} />
-                  </a>
-                </div>
-              </article>
+              </Link>
             ))}
           </div>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-7xl px-5 lg:px-8">
+          <p className="text-sm text-[#687363] dark:text-[#CBD2CC]">
+            Geser otomatis untuk melihat koleksi. Arahkan kursor untuk pause, lalu klik desain untuk melihat detail.
+          </p>
         </div>
       </section>
 
       {/* ADVANTAGES */}
-      <section id="keunggulan" className="border-y border-[#DCE6D8] dark:border-[#4A6152]/70 bg-white/50 py-24">
+      <section id="keunggulan" className="border-y border-[#DCE6D8] bg-white/50 py-24 dark:border-[#C5A47E]/10 dark:bg-[#141D17]">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="reveal lg:col-span-4">
@@ -791,27 +615,27 @@ export default function Home() {
                 description="Kami percaya setiap momen punya cerita yang layak disampaikan dengan cara yang indah, hangat, dan berkesan."
                 align="left"
               />
-              <div className="mt-10 flex items-center gap-4 rounded-2xl border border-[#DCE6D8] dark:border-[#4A6152] bg-[#FAF7F2] dark:bg-[#223128] p-5 dark:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.45)]">
+              <div className="mt-10 flex items-center gap-4 rounded-2xl border border-[#DCE6D8] bg-[#FAF7F2] p-5 dark:border-[#C5A47E]/25 dark:bg-[#1F2D24] dark:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.45)]">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#273D2B] text-[#EADCA8] dark:bg-[#D3B06A] dark:text-[#18231A]">
                   <Clock size={20} />
                 </div>
                 <div>
-                  <p className="font-medium text-[#273D2B] dark:text-[#EDF2E8]">Proses mudah &amp; nyaman</p>
-                  <p className="mt-1 text-sm leading-6 text-[#7A8576] dark:text-[#AAB7A7]">Dari konsultasi sampai undangan siap dibagikan.</p>
+                  <p className="font-medium text-[#273D2B] dark:text-[#F4F1EA]">Proses mudah &amp; nyaman</p>
+                  <p className="mt-1 text-sm leading-6 text-[#7A8576] dark:text-[#CBD2CC]">Dari konsultasi sampai undangan siap dibagikan.</p>
                 </div>
               </div>
             </div>
 
             <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
               {advantages.map((item, index) => (
-                <div key={item.title} className="reveal group border-t border-[#D7C9A3] dark:border-[#5A4D35] pt-6">
+                <div key={item.title} className="reveal group border-t border-[#D7C9A3] pt-6 dark:border-white/15">
                   <div className="flex items-start gap-5">
-                    <span className="font-serif text-4xl italic leading-none text-[#C5A059]/70 transition duration-300 group-hover:text-[#C5A059]">
+                    <span className="font-serif text-4xl italic leading-none text-[#C5A059]/70 transition duration-300 group-hover:text-[#C5A059] dark:text-[#D4B68F] dark:group-hover:text-[#E6C989]">
                       0{index + 1}
                     </span>
                     <div>
-                      <h3 className="font-serif text-2xl leading-snug text-[#273D2B] dark:text-[#EDF2E8]">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-7 text-[#7A8576] dark:text-[#AAB7A7]">
+                      <h3 className="font-serif text-2xl leading-snug text-[#273D2B] dark:text-[#F4F1EA]">{item.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-[#7A8576] dark:text-[#CBD2CC]">
                         {item.description}
                       </p>
                     </div>
@@ -860,12 +684,12 @@ export default function Home() {
                 Mulai Konsultasi
                 <ArrowUpRight size={16} />
               </a>
-              <a
-                href="#katalog"
+              <Link
+                href="/katalog"
                 className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/30 px-9 py-4 text-sm font-semibold text-[#FAF7F2] transition duration-300 hover:bg-white/10 active:scale-[0.98]"
               >
                 Lihat Koleksi
-              </a>
+              </Link>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-[#D4E0D2]/80">
               <span className="inline-flex items-center gap-2"><MessageCircle size={16} className="text-[#D9C48A]" />Respon ramah &amp; cepat</span>
@@ -889,20 +713,20 @@ export default function Home() {
           {faqs.map((item, index) => (
             <details
               key={item.q}
-              className="faq-item group rounded-2xl border border-[#DCE6D8] dark:border-[#4A6152] bg-white/75 p-1 transition duration-300 hover:border-[#CFCFB8] open:border-[#C5A059]/40 open:bg-white open:shadow-[0_10px_30px_-20px_rgba(39,61,43,0.25)]"
+              className="faq-item group rounded-2xl border border-[#DCE6D8] bg-white/75 p-1 transition duration-300 hover:border-[#CFCFB8] open:border-[#C5A059]/40 open:bg-white open:shadow-[0_10px_30px_-20px_rgba(39,61,43,0.25)] dark:border-[#4A6152] dark:bg-[#1F2D24] dark:hover:border-[#C5A47E]/35 dark:open:border-[#C5A47E]/40 dark:open:bg-[#243329] dark:open:shadow-[0_10px_30px_-20px_rgba(0,0,0,0.35)]"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-5 font-medium text-[#273D2B] dark:text-[#EDF2E8]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-5 font-medium text-[#273D2B] dark:text-[#F4F1EA]">
                 <span className="flex items-start gap-4">
-                  <span className="mt-0.5 font-serif text-sm text-[#A68A4E] dark:text-[#D3B06A]">0{index + 1}</span>
+                  <span className="mt-0.5 font-serif text-sm text-[#A68A4E] dark:text-[#D4B68F]">0{index + 1}</span>
                   <span className="text-[15px] leading-7">{item.q}</span>
                 </span>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4E0D2] dark:border-[#5E7667] bg-[#FAF7F2] dark:bg-[#2A3A2D] text-lg text-[#A68A4E] dark:text-[#D3B06A] transition duration-300 group-open:rotate-45 group-open:border-[#C5A059]/40 group-open:bg-[#273D2B] dark:group-open:bg-[#D3B06A] group-open:text-[#F3EBDD] dark:group-open:text-[#18231A]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4E0D2] bg-[#FAF7F2] text-lg text-[#A68A4E] transition duration-300 group-open:rotate-45 group-open:border-[#C5A059]/40 group-open:bg-[#273D2B] group-open:text-[#F3EBDD] dark:border-[#5E7667] dark:bg-[#2A3A2D] dark:text-[#D4B68F] dark:group-open:bg-[#D3B06A] dark:group-open:text-[#18231A]">
                   +
                 </span>
               </summary>
               <div className="faq-answer">
                 <div>
-                  <p className="px-5 pb-6 pl-[3.75rem] pr-8 text-sm leading-7 text-[#7A8576] dark:text-[#AAB7A7]">
+                  <p className="px-5 pb-6 pl-[3.75rem] pr-8 text-sm leading-7 text-[#7A8576] dark:text-[#CBD2CC]">
                     {item.a}
                   </p>
                 </div>
@@ -912,88 +736,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#D4E0D2] dark:border-[#4A6152] bg-[#F2EFE8] dark:bg-[#162019]">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C5A059]/50 bg-white/70 dark:bg-[#1F2C22]/85 text-[#273D2B] dark:text-[#EDF2E8]">
-                <span className="font-serif text-2xl leading-none">K</span>
-              </div>
-              <div>
-                <p className="font-serif text-2xl font-bold leading-none tracking-tight text-[#273D2B] dark:text-[#EDF2E8]">Kala Temu.</p>
-                <p className="mt-1 text-[9px] tracking-[0.28em] text-[#8B8A7E] dark:text-[#9AAB98]">DIGITAL INVITATION STUDIO</p>
-              </div>
-            </div>
-            <p className="mt-6 max-w-md text-sm leading-8 text-[#687363] dark:text-[#B7C4B4]">
-              Menghadirkan undangan digital yang elegan, personal, dan penuh makna.
-              Karena setiap pertemuan punya cerita yang layak dikenang dengan indah.
-            </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#D4E0D2] dark:border-[#4A6152] bg-white/60 dark:bg-[#243329]/80 px-4 py-2 text-xs text-[#687363] dark:text-[#B7C4B4]">
-              <span className="h-2 w-2 rounded-full bg-[#7A9A7A]" />
-              Tersedia untuk konsultasi via WhatsApp
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold tracking-wide text-[#273D2B] dark:text-[#EDF2E8]">Jelajahi</h3>
-            <div className="mt-5 flex flex-col gap-3 text-sm text-[#687363] dark:text-[#B7C4B4]">
-              <a href="#tentang" className="transition hover:text-[#C5A059]">Tentang Kami</a>
-              <a href="#katalog" className="transition hover:text-[#C5A059]">Katalog Desain</a>
-              <a href="#harga" className="transition hover:text-[#C5A059]">Paket Harga</a>
-              <a href="#fitur" className="transition hover:text-[#C5A059]">Fitur Undangan</a>
-              <a href="#faq" className="transition hover:text-[#C5A059]">FAQ</a>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold tracking-wide text-[#273D2B] dark:text-[#EDF2E8]">Hubungi Kami</h3>
-            <p className="mt-5 text-sm leading-7 text-[#687363] dark:text-[#B7C4B4]">
-              Punya rencana membuat undangan digital? Mari bicarakan ide indahmu bersama kami.
-            </p>
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#273D2B] px-5 py-3 text-sm font-medium text-white transition duration-300 hover:bg-[#3A5640] dark:bg-[#D3B06A] dark:text-[#18231A] dark:hover:bg-[#E3C987]"
-            >
-              <MessageCircle size={16} />
-              Chat WhatsApp
-            </a>
-          </div>
-        </div>
-
-        <div className="border-t border-[#D4E0D2] dark:border-[#3A4D40]">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 pb-24 text-xs text-[#8B8A7E] dark:text-[#9AAB98] sm:flex-row sm:pb-6 lg:px-8">
-            <p>&copy; 2026 Kala Temu. All Rights Reserved.</p>
-            <p className="tracking-wide">Crafted with care for every special moment.</p>
-          </div>
-        </div>
-      </footer>
-      {/* FLOATING WHATSAPP */}
-      <div
-        style={{
-          position: "fixed",
-          right: "1.25rem",
-          bottom: "max(1.25rem, env(safe-area-inset-bottom))",
-          zIndex: 9999,
-        }}
-      >
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Hubungi kami via WhatsApp"
-          className="btn-shine inline-flex items-center gap-3 rounded-full bg-[#273D2B] px-5 py-3.5 text-sm font-medium text-white shadow-[0_18px_40px_-15px_rgba(39,61,43,0.6)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:bg-[#3A5640] dark:bg-[#D3B06A] dark:text-[#18231A] dark:hover:bg-[#E3C987]"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9FD3A8] opacity-75 dark:bg-[#1F5A36]" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#BCE2C2] dark:bg-[#1F5A36]" />
-          </span>
-          <MessageCircle size={18} />
-          <span className="hidden sm:inline">Hubungi Kami</span>
-        </a>
-      </div>
+      <SiteFooter />
 
       <script
         dangerouslySetInnerHTML={{
